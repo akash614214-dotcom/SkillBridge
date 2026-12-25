@@ -1,7 +1,7 @@
 /**
  * SkillBridge Admin Panel Logic
  */
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'https://skillbridge-1j2f.onrender.com/api';
 const ADMIN_TOKEN_KEY = 'sb_admin_token';
 
 function getAdminToken() {
@@ -614,7 +614,7 @@ async function loadAllData() {
     }
   } catch {
     if (statusPill) {
-      statusPill.textContent = 'Backend Offline (Start localhost:5000)';
+      statusPill.textContent = 'Backend Offline / Waking Up...';
       statusPill.className = 'api-status-pill offline';
     }
   }

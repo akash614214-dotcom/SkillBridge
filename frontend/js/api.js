@@ -1,7 +1,7 @@
 /**
  * Skillbridge API Client
  */
-const API_BASE_URL = window.SKILLBRIDGE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = window.SKILLBRIDGE_API_URL || 'https://skillbridge-1j2f.onrender.com/api';
 
 // Wake up / start backend server as soon as the website opens
 fetch(`${API_BASE_URL}/health`, { method: 'GET' }).catch(() => {});
