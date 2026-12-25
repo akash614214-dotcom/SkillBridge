@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Details — Skillbridge</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar-wrapper">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="index.html#home" class="nav-brand">
+          <img src="assets/wordmark.png" class="nav-wordmark" alt="Skillbridge" />
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#courses" class="active">Courses</a></li>
+          <li><a href="index.html#reviews">Reviews</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="index.html#contact" class="btn btn-primary btn-sm">Request Callback</a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="courseDetailContainer">
+    <!-- Populated dynamically by js/course.js -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0; border:none;">
+        <span>© 2026 Skillbridge — Upskill for AI Era</span>
+        <a href="index.html#contact" style="color:#ffffff; font-weight:600;">Need Help? Contact Us →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Wishlist Slide-over Drawer -->
+  <div class="drawer-backdrop" id="wishlistDrawerBackdrop">
+    <div class="wishlist-drawer">
+      <div class="drawer-header">
+        <h3>Saved Courses (Wishlist)</h3>
+        <button type="button" class="close-btn" id="closeWishlistBtn">&times;</button>
+      </div>
+      <div class="drawer-body" id="wishlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- 3-Step Course Enrollment Modal -->
+  <div class="modal-backdrop" id="enrollModalBackdrop">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3>Course Enrollment</h3>
+        <button type="button" class="close-btn" id="closeEnrollModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="step-indicator" id="enrollStepIndicator">
+          <div class="step-pill active" id="pillStep1">1. Personal</div>
+          <div class="step-pill" id="pillStep2">2. Educational</div>
+          <div class="step-pill" id="pillStep3">3. Payment</div>
+        </div>
+
+        <!-- Step 1: Personal Details -->
+        <div id="checkoutStep1">
+          <form id="personalDetailsForm">
+            <div class="form-group">
+              <label for="chkName">Full Name *</label>
+              <input type="text" id="chkName" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="chkGender">Gender *</label>
+                <select id="chkGender" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="chkPhone">WhatsApp Number *</label>
+                <input type="tel" id="chkPhone" placeholder="+91 98765 43210" required />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="chkEmail">Email Address *</label>
+                <input type="email" id="chkEmail" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="chkCity">City / State</label>
+                <input type="text" id="chkCity" placeholder="e.g. Mathura, UP" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Continue to Educational Details →</button>
+          </form>
+        </div>
+
+        <!-- Step 2: Educational Details -->
+        <div id="checkoutStep2" style="display:none;">
+          <form id="educationalDetailsForm">
+            <div class="form-group">
+              <label for="chkCollege">School / College Name *</label>
+              <input type="text" id="chkCollege" placeholder="Enter your school or college name" required />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="chkDegree">Course / Degree *</label>
+                <input type="text" id="chkDegree" placeholder="e.g. BCA, B.Tech, MBA" required />
+              </div>
+              <div class="form-group">
+                <label for="chkYear">Current Year *</label>
+                <select id="chkYear" required>
+                  <option value="">Select Current Year</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                  <option value="Graduated">Graduated</option>
+                  <option value="Working Professional">Working Professional</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:6px;">
+              <button type="button" class="btn btn-outline" id="backToStep1Btn">← Back</button>
+              <button type="submit" class="btn btn-primary" style="flex:1;">Continue to Payment →</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3: QR Payment & Transaction Verification -->
+        <div id="checkoutStep3" style="display:none;">
+          <div class="summary-box">
+            <div style="margin-bottom:6px;"><strong>Course:</strong> <span id="summaryCourseTitle"></span></div>
+            <div style="margin-bottom:6px;"><strong>Student:</strong> <span id="summaryStudent"></span></div>
+            <div id="summaryCouponRow" style="margin-bottom:6px; display:none; color:var(--success);">
+              <strong>Coupon Applied:</strong> <span id="summaryCouponText"></span>
+            </div>
+            <div style="font-size:1.12rem; color:var(--navy);">
+              <strong>Amount to Pay:</strong> <span id="summaryAmount" class="text-blue"></span>
+            </div>
+          </div>
+
+          <div class="qr-payment-box">
+            <img src="assets/scanner.png" alt="SkillBridge UPI Payment QR Scanner" class="qr-scanner-img" />
+            <p class="qr-payment-note">
+              Scan this QR code and pay <strong id="qrPayAmountText" class="text-blue"></strong> via any UPI app (GPay, PhonePe, Paytm, BHIM).
+            </p>
+          </div>
+
+          <form id="paymentDetailsForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="chkPaymentStatus">Payment Status *</label>
+                <select id="chkPaymentStatus" required>
+                  <option value="success">Success</option>
+                  <option value="pending">Pending</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="chkTransactionId">Transaction / Reference No. *</label>
+                <input type="text" id="chkTransactionId" placeholder="Enter UTR / Transaction ID" required />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:6px;">
+              <button type="button" class="btn btn-outline" id="backToStep2Btn">← Back</button>
+              <button type="submit" class="btn btn-primary" id="submitEnrollmentBtn" style="flex:1;">Submit &amp; Enroll →</button>
+            </div>
+            <div id="checkoutFeedback" class="form-feedback"></div>
+          </form>
+        </div>
+
+        <!-- Step 4: Verification Confirmation Receipt -->
+        <div id="checkoutReceipt" style="display:none; padding:8px 0;">
+          <div class="verification-alert-success">
+            <div class="verification-icon">✓</div>
+            <h4>Your payment is in under verification</h4>
+            <p>SkillBridge team verify your payment in 24 hours.</p>
+          </div>
+
+          <div class="summary-box" style="text-align:left;">
+            <div style="margin-bottom:6px;"><strong>Course:</strong> <span id="receiptCourseName"></span></div>
+            <div style="margin-bottom:6px;"><strong>Amount:</strong> <span id="receiptAmount"></span></div>
+            <div style="margin-bottom:6px;"><strong>Payment Status:</strong> <span id="receiptStatus" style="text-transform:capitalize;"></span></div>
+            <div><strong>Transaction / Ref No.:</strong> <span id="receiptPaymentId"></span></div>
+          </div>
+
+          <div class="emergency-contact-box">
+            <strong>Emergency Contact No.:</strong>
+            <a href="tel:+917417971009">+91 74179 71009</a>
+          </div>
+
+          <a href="index.html#courses" class="btn btn-primary" style="width:100%;">Explore More Courses</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Course-Exit Callback Prompt Modal -->
+  <div class="modal-backdrop" id="callbackModalBackdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Want to know more about this course?</h3>
+        <button type="button" class="close-btn" id="closeCallbackModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-muted); font-size:0.94rem; margin-bottom:14px;">
+          Request a quick callback for <strong class="text-blue" id="callbackCourseBadge"></strong> and our team will answer all your questions.
+        </p>
+        <form id="callbackForm">
+          <div class="form-group">
+            <label for="cbName">Your Name</label>
+            <input type="text" id="cbName" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="cbMobile">Mobile Number</label>
+            <input type="tel" id="cbMobile" placeholder="+91 98765 43210" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Request a Callback</button>
+          <button type="button" id="skipCallbackBtn" style="width:100%; margin-top:10px; background:none; border:none; color:var(--text-light); font-weight:600; cursor:pointer; padding:8px;">
+            Skip &amp; Go Back to Courses
+          </button>
+          <div id="callbackFeedback" class="form-feedback"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/course.js"></script>
+</body>
+</html>

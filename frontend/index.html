@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skillbridge — Upskill for AI Era</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar-wrapper">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="#home" class="nav-brand">
+          <img src="assets/wordmark.png" class="nav-wordmark" alt="Skillbridge" />
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#trainer">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="openNavCallbackBtn">Request Callback</button>
+
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- 1. Hero / Landing Section -->
+  <section class="hero" id="home">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-pill-badge">🚀 Unlock Your Potential</span>
+        <h1 class="hero-main-title">
+          Learn Skills<br />
+          <span class="text-blue">That Matter</span>
+        </h1>
+        <p class="hero-subtext">
+          Practical, job-ready courses to help you upskill, grow and achieve more.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#courses" class="btn btn-primary">Explore Courses →</a>
+          <a href="#trainer" class="btn btn-outline">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="8 12 12 16 16 12"></polyline>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+            </svg>
+            Know More
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Trust Bar -->
+      <div class="hero-trust-bar">
+        <div class="trust-bar-item">
+          <span class="trust-bar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <div>
+            <strong>Flexible Learning</strong>
+            <span>Anytime, Anywhere</span>
+          </div>
+        </div>
+
+        <div class="trust-bar-item">
+          <span class="trust-bar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+              <polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon>
+            </svg>
+          </span>
+          <div>
+            <strong>Expert Mentorship</strong>
+            <span>from Industry Pros</span>
+          </div>
+        </div>
+
+        <div class="trust-bar-item">
+          <span class="trust-bar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 2h12v6a6 6 0 0 1-12 0V2zm5 12.9V18H8v2h8v-2h-3v-3.1a8 8 0 0 1-2 0z"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Get Certified</strong>
+            <span>Showcase Your Skills</span>
+          </div>
+        </div>
+
+        <div class="trust-bar-item">
+          <span class="trust-bar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Join a Growing</strong>
+            <span>Learning Community</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Explore Courses -->
+  <section class="section section-white" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Explore Courses</span>
+        <h2 class="section-title">Industry-Ready Programs for the <span class="text-blue">AI Era</span></h2>
+        <p class="section-subtitle">
+          Discover practical, project-driven courses designed to help you learn faster, build real portfolios, and advance your career.
+        </p>
+      </div>
+
+      <div class="courses-toolbar">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="courseSearchInput" placeholder="Search AI, Full-Stack, Python, Data Science..." />
+        </div>
+
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" data-category="All">All</button>
+          <button type="button" class="filter-pill" data-category="Artificial Intelligence">AI &amp; LLM</button>
+          <button type="button" class="filter-pill" data-category="Web Development">Web Dev</button>
+          <button type="button" class="filter-pill" data-category="AI & Automation">Automation</button>
+          <button type="button" class="filter-pill" data-category="Data Science">Data Science</button>
+          <button type="button" class="filter-pill" data-category="Programming">Python</button>
+        </div>
+
+        <select id="levelFilter" class="level-select" aria-label="Filter by level">
+          <option value="All">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+
+        <button type="button" class="btn btn-outline btn-sm" id="openWishlistBtn" title="Open Wishlist">
+          ♥ Wishlist <span class="badge-count" id="wishlistBadge" style="position:static; display:none; margin-left:4px;">0</span>
+        </button>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid">
+        <!-- Populated dynamically by js/main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Reviews & Feedback -->
+  <section class="section reviews-section" id="reviews">
+    <div class="container">
+      <div class="reviews-layout">
+        <!-- Left Summary Column -->
+        <div class="reviews-sidebar">
+          <span class="reviews-badge">★ Student Feedback</span>
+          <h2 class="reviews-heading">
+            What Our<br />
+            <span class="text-blue">Learners Say</span>
+          </h2>
+          <p class="reviews-subtext">
+            Real reviews from authorized learners upskilling with Skillbridge
+          </p>
+
+          <div class="rating-summary-card feedback-inline-card">
+            <h3 class="feedback-inline-title">Share Your Feedback</h3>
+            <form id="reviewForm">
+              <div class="form-group">
+                <label for="revName">Your Name</label>
+                <input type="text" id="revName" placeholder="e.g. Ananya Gupta" required />
+              </div>
+              <div class="form-group">
+                <label for="revCourse">Course Name</label>
+                <input type="text" id="revCourse" placeholder="e.g. Generative AI & LLM Engineering" />
+              </div>
+              <div class="form-group">
+                <label for="revRating">Rating</label>
+                <select id="revRating">
+                  <option value="5">5 Stars — Excellent</option>
+                  <option value="4">4 Stars — Very Good</option>
+                  <option value="3">3 Stars — Good</option>
+                  <option value="2">2 Stars — Fair</option>
+                  <option value="1">1 Star — Poor</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="revComment">Your Review</label>
+                <textarea id="revComment" rows="3" placeholder="How was your learning experience?" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Submit Review</button>
+              <div id="reviewFeedback" class="form-feedback"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Reviews Column -->
+        <div class="reviews-main">
+          <div class="verified-banner">
+            <span class="verified-lock">🔒</span>
+            <span><strong>Verified Student Reviews</strong> • Only enrolled learners with verified course completion can post reviews</span>
+          </div>
+
+          <div class="reviews-grid" id="reviewsGrid">
+            <!-- Populated dynamically by js/main.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. About Trainer -->
+  <section class="section trainer-section" id="trainer">
+    <div class="container">
+      <div class="trainer-grid">
+        <div class="trainer-visual-spacer" aria-hidden="true"></div>
+
+        <div class="trainer-content">
+          <div class="trainer-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            <span>About Our Trainer</span>
+          </div>
+
+          <h2 class="trainer-name">
+            Mr. Darshan <span class="trainer-name-gradient">Sharma Sir</span>
+          </h2>
+          <p class="trainer-role">Founder &amp; Lead Data Analytics Trainer &ndash; Skill Bridge</p>
+          <div class="trainer-role-bar"></div>
+
+          <p class="trainer-bio">
+            Darshan Sharma is the Founder of Skill Bridge, a Technical Trainer, Educator, and Career Mentor with <strong class="trainer-highlight">5+ years</strong> of experience in training and mentoring students and working professionals. He specializes in Data Analytics, Artificial Intelligence (AI), Machine Learning (ML), AI Agents, and Communication Skills. Having conducted <strong class="trainer-highlight">100+</strong> workshops and seminars across <strong class="trainer-highlight">10+ colleges</strong> and trained over <strong class="trainer-highlight">1,000</strong> learners, he is passionate about making quality, skill-based education practical, accessible, and industry-oriented.
+          </p>
+          <p class="trainer-bio">
+            Through Skill Bridge, he focuses on hands-on learning, real-world projects, AI-powered solutions, emerging technologies, professional development, and career guidance. His mission is to bridge the gap between academic learning and industry expectations by empowering individuals with future-ready skills, building confidence, and preparing them for opportunities in the rapidly evolving world of technology and AI.
+          </p>
+
+          <div class="trainer-stats">
+            <div class="trainer-stat-card stat-purple">
+              <div class="trainer-stat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value">5+</div>
+                <div class="stat-label">Years Exp</div>
+              </div>
+            </div>
+
+            <div class="trainer-stat-card stat-cyan">
+              <div class="trainer-stat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value">100+</div>
+                <div class="stat-label">Workshops</div>
+              </div>
+            </div>
+
+            <div class="trainer-stat-card stat-purple">
+              <div class="trainer-stat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value">1000+</div>
+                <div class="stat-label">Student Trained</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="trainer-actions">
+            <a href="https://www.linkedin.com/in/learnwithdarshan/" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+              <span>Connect Me on LinkedIn</span>
+            </a>
+            <a href="https://wa.me/917417971009" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.187 8.187 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.71 2.61 4.14 3.66 1.93.83 2.32.67 2.74.63.42-.04 1.35-.55 1.54-1.08.19-.53.19-.99.13-1.08-.06-.09-.22-.15-.47-.27-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47z"></path>
+              </svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Frequently Asked Questions -->
+  <section class="section section-white" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">FAQ</span>
+        <h2 class="section-title">Frequently Asked <span class="text-blue">Questions</span></h2>
+        <p class="section-subtitle">Everything you need to know about Skillbridge courses, enrollment, and certificates.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            <span>Do I need prior coding or AI experience to join?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer" style="max-height:200px;">
+            <div class="faq-answer-inner">
+              No! Each course clearly mentions its level (Beginner, Intermediate, or Advanced). Our Beginner tracks start from fundamentals and guide you step-by-step.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>How does enrollment and payment work?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              You don't even need to create an account or login. Simply pick a course, enter your personal details in Step 1, and complete your payment in Step 2.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Will I get a certificate after completing the course?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes, every Skillbridge course includes a verified completion certificate that you can showcase on LinkedIn and your resume.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Are the classes live or recorded, and do I get lifetime access?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Our programs combine live interactive sessions with high-definition recordings, and you receive lifetime access to all course materials and future updates.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Can I talk to someone before enrolling in a course?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Absolutely! You can submit the Enquiry form below or request a callback while browsing any course, and our team will call you back to help you choose the right track.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Enquiry / Contact Us -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <span class="contact-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            Get in Touch
+          </span>
+
+          <h2 class="contact-title">
+            Have a Query?<br />
+            <span class="text-blue">Contact Us</span>
+          </h2>
+
+          <p class="contact-subtitle">
+            We're here to help! Reach out to us for any query, course suggestion, or support.
+          </p>
+
+          <div class="contact-pills">
+            <div class="contact-pill-card">
+              <span class="contact-pill-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6" fill="none" stroke="#ffffff" stroke-width="2"></polyline>
+                </svg>
+              </span>
+              <div>
+                <strong>skillbridge16@gmail.com</strong>
+                <span>We'll reply within 24 hours</span>
+              </div>
+            </div>
+
+            <div class="contact-pill-card">
+              <span class="contact-pill-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <div>
+                <strong>+91 74179 71009</strong>
+                <span>Mon – Sat, 9 AM – 7 PM</span>
+              </div>
+            </div>
+
+            <div class="contact-pill-card">
+              <span class="contact-pill-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path>
+                </svg>
+              </span>
+              <div>
+                <strong>Mathura, Uttar Pradesh, India</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-social-row">
+            <span>Follow Us On</span>
+            <div class="social-icons">
+              <a href="https://www.linkedin.com/in/learnwithdarshan/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/learn.withdarshan?cnvx=MWZ5ZmFma3pseWpmbg==" target="_blank" rel="noopener noreferrer" class="social-circle social-dark" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="https://wa.me/917417971009" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.187 8.187 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.71 2.61 4.14 3.66 1.93.83 2.32.67 2.74.63.42-.04 1.35-.55 1.54-1.08.19-.53.19-.99.13-1.08-.06-.09-.22-.15-.47-.27-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form-card" id="enquiryForm">
+          <h3 class="contact-form-heading">Send Your Query</h3>
+          <div class="form-group">
+            <input type="text" id="enqName" placeholder="Your Name" aria-label="Your Name" required />
+          </div>
+          <div class="form-group">
+            <input type="email" id="enqEmail" placeholder="Your Email" aria-label="Your Email" required />
+          </div>
+          <div class="form-group">
+            <select id="enquiryCourse" aria-label="Select Query Type">
+              <option value="General Query">Select Query Type</option>
+              <option value="Course Suggestion">Course Suggestion</option>
+              <option value="Enrollment & Payment">Enrollment &amp; Payment</option>
+              <option value="Callback Request">Callback Request</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea id="enqMessage" rows="4" placeholder="Your Message..." aria-label="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+            </svg>
+            Send Message
+          </button>
+          <div id="enquiryFeedback" class="form-feedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <img src="assets/wordmark.png" class="footer-wordmark" alt="Skill Bridge - Upskill for the AI Era" />
+          </div>
+          <p>Upskill for Ai Era. Practical, mentor-led courses built for modern software and AI careers.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#courses">Explore Courses</a></li>
+            <li><a href="#trainer">About Trainer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#reviews">Student Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Enquiry / Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:skillbridge16@gmail.com">skillbridge16@gmail.com</a></li>
+            <li><a href="#contact">Request a Callback</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Skillbridge. All rights reserved.</span>
+        <span id="adminSecretTrigger">Upskill for AI Era</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Wishlist Slide-over Drawer -->
+  <div class="drawer-backdrop" id="wishlistDrawerBackdrop">
+    <div class="wishlist-drawer">
+      <div class="drawer-header">
+        <h3>Saved Courses (Wishlist)</h3>
+        <button type="button" class="close-btn" id="closeWishlistBtn">&times;</button>
+      </div>
+      <div class="drawer-body" id="wishlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Navbar Request Callback Modal -->
+  <div class="modal-backdrop" id="navCallbackModalBackdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Request a Callback</h3>
+        <button type="button" class="close-btn" id="closeNavCallbackModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:16px;">
+          Share your name and mobile number — our team will call you back to help you choose the right course.
+        </p>
+        <form id="navCallbackForm">
+          <div class="form-group">
+            <label for="navCbName">Your Name</label>
+            <input type="text" id="navCbName" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="navCbMobile">Mobile Number</label>
+            <input type="tel" id="navCbMobile" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label for="navCbCourse">Interested Course (Optional)</label>
+            <select id="navCbCourse">
+              <option value="General Callback Request">General Course Guidance</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Callback Request</button>
+          <div id="navCallbackFeedback" class="form-feedback"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
