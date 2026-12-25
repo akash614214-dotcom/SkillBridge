@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const adminSecretTrigger = document.getElementById('adminSecretTrigger');
   if (adminSecretTrigger) {
     adminSecretTrigger.addEventListener('dblclick', () => {
-      window.location.href = '../admin/index.html';
+      window.location.href = 'admin/index.html';
     });
   }
 });
