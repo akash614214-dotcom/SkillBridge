@@ -60,6 +60,132 @@ document.addEventListener('DOMContentLoaded', async () => {
       .replace(/"/g, '&quot;');
   }
 
+  function formatInlineMarkdown(escapedLine) {
+    return escapedLine
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/(^|[\s(])\/([^\s/][^/\n]*?[^\s/]|[^\s/])\/(?=$|[\s.,!?;:)])/g, '$1<em>$2</em>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  function parseTableRow(line) {
+    const cleaned = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+    return cleaned.split('|').map((cell) => cell.trim());
+  }
+
+  function isTableSeparator(line) {
+    const cells = parseTableRow(line);
+    return cells.length > 0 && cells.every((cell) => /^:?-{2,}:?$/.test(cell));
+  }
+
+  function formatCourseDescription(text) {
+    const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+    const html = [];
+    let listType = null;
+
+    const closeList = () => {
+      if (listType) {
+        html.push(`</${listType}>`);
+        listType = null;
+      }
+    };
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const trimmed = lines[i].trim();
+      if (!trimmed) {
+        closeList();
+        continue;
+      }
+
+      // Markdown table block (lines starting/containing pipes)
+      if (trimmed.includes('|') && (trimmed.startsWith('|') || (i + 1 < lines.length && isTableSeparator(lines[i + 1].trim())))) {
+        closeList();
+        const tableLines = [];
+        while (i < lines.length && lines[i].trim().includes('|')) {
+          tableLines.push(lines[i].trim());
+          i += 1;
+        }
+        i -= 1;
+
+        if (tableLines.length >= 2 && isTableSeparator(tableLines[1])) {
+          const headers = parseTableRow(tableLines[0]);
+          const bodyRows = tableLines.slice(2).map(parseTableRow);
+          html.push('<div class="course-desc-table-wrap"><table class="course-desc-table"><thead><tr>');
+          headers.forEach((h) => html.push(`<th>${formatInlineMarkdown(escapeHtml(h))}</th>`));
+          html.push('</tr></thead><tbody>');
+          bodyRows.forEach((row) => {
+            html.push('<tr>');
+            headers.forEach((_, idx) => {
+              html.push(`<td>${formatInlineMarkdown(escapeHtml(row[idx] || ''))}</td>`);
+            });
+            html.push('</tr>');
+          });
+          html.push('</tbody></table></div>');
+        } else {
+          html.push('<div class="course-desc-table-wrap"><table class="course-desc-table"><tbody>');
+          tableLines.forEach((rowLine) => {
+            const cells = parseTableRow(rowLine);
+            html.push('<tr>');
+            cells.forEach((c) => html.push(`<td>${formatInlineMarkdown(escapeHtml(c))}</td>`));
+            html.push('</tr>');
+          });
+          html.push('</tbody></table></div>');
+        }
+        continue;
+      }
+
+      if (/^[-*_]{3,}$/.test(trimmed)) {
+        closeList();
+        html.push('<hr />');
+        continue;
+      }
+
+      const quoteMatch = trimmed.match(/^>\s*(.+)$/);
+      if (quoteMatch) {
+        closeList();
+        html.push(`<blockquote>${formatInlineMarkdown(escapeHtml(quoteMatch[1]))}</blockquote>`);
+        continue;
+      }
+
+      const headingMatch = trimmed.match(/^(#{1,3})\s*(.+)$/);
+      if (headingMatch) {
+        closeList();
+        const level = headingMatch[1].length;
+        const tag = level === 1 ? 'h3' : 'h4';
+        html.push(`<${tag}>${formatInlineMarkdown(escapeHtml(headingMatch[2]))}</${tag}>`);
+        continue;
+      }
+
+      const bulletMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+      if (bulletMatch) {
+        if (listType !== 'ul') {
+          closeList();
+          listType = 'ul';
+          html.push('<ul>');
+        }
+        html.push(`<li>${formatInlineMarkdown(escapeHtml(bulletMatch[1]))}</li>`);
+        continue;
+      }
+
+      const orderedMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+      if (orderedMatch) {
+        if (listType !== 'ol') {
+          closeList();
+          listType = 'ol';
+          html.push('<ol>');
+        }
+        html.push(`<li>${formatInlineMarkdown(escapeHtml(orderedMatch[1]))}</li>`);
+        continue;
+      }
+
+      closeList();
+      html.push(`<p>${formatInlineMarkdown(escapeHtml(trimmed))}</p>`);
+    }
+
+    closeList();
+    return html.join('');
+  }
+
   function renderDetail() {
     const saved = window.SkillbridgeWishlist.isWishlisted(course.slug);
     const { origPrice, couponDiscount, finalPrice, totalDiscountPct } = getPricing();
@@ -80,7 +206,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <span>Format: <strong class="text-blue">${escapeHtml(course.format || 'Live + Recorded')}</strong></span>
                 <span>Trainer: <strong class="text-blue">${escapeHtml(course.trainerName || 'Darshan Sharma')}</strong></span>
               </div>
-              <p class="hero-subtitle course-full-description">${escapeHtml(course.fullDescription)}</p>
+              <div class="hero-subtitle course-full-description">${formatCourseDescription(course.fullDescription)}</div>
             </div>
 
             <aside class="course-price-card">
